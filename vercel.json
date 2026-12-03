@@ -116,6 +116,23 @@
           "value": "public, max-age=300"
         }
       ]
+    },
+    {
+      "source": "/pieces/pieces-of-sense-habit-tracker.pdf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"pieces-of-sense-habit-tracker.pdf\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     }
   ],
   "rewrites": [
