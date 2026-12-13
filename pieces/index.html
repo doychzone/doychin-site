@@ -28,6 +28,10 @@
 .btn-primary{background:var(--ember);color:#fff;font-size:14px;padding:16px 26px}
 .btn-primary:hover{background:var(--sea)}
 .buy-small{font-size:15px;color:var(--muted);margin:18px 0 0}
+.download-box{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:36px;align-items:center;margin-top:8px;padding:36px;border:1px solid var(--line);background:var(--bone)}
+.download-box img{display:block;width:100%;height:auto;aspect-ratio:1/1;box-shadow:0 10px 30px rgba(20,23,20,.12)}
+.download-copy p{color:var(--graphite);margin:0 0 22px}
+@media(max-width:760px){.download-box{grid-template-columns:1fr;padding:28px}}
 @media(max-width:760px){.pieces-grid{grid-template-columns:1fr}}
 </style>
 <style>@media(max-width:560px){.nav-links a.nav-book .nb-x{display:none}.nav-ms{margin:0 6px}}</style>
@@ -64,6 +68,17 @@
       <p class="buy-note">Every piece is one of a kind. Each magnet is numbered, dated and personally signed by Doychin on the back. Only 100 of each series are released each year.</p>
       <a class="btn btn-primary" href="https://buy.stripe.com/fZu5kDdVl3NR1L6dwNasg0k">Buy the full set · $49.99 (save $30)</a>
       <p class="buy-small">Ships within the US. Prefer to wait? <a href="/making-sense">Join the Making Sense newsletter</a> for news about the next edition.</p>
+    </div>
+  </section>
+  <section class="archive-list" id="habit-tracker" aria-labelledby="tracker-label">
+    <div class="section-label" id="tracker-label">Free download</div>
+    <h2 class="motto">Free download: the Pieces of Sense habit tracker</h2>
+    <div class="download-box">
+      <img src="/pieces/habit-tracker.jpg" alt="Pieces of Sense habit tracker: a 31 day circle for five habits, with the line You are the sum of your actions." width="900" height="900">
+      <div class="download-copy">
+        <p>A 31 day tracker for five habits, ready to print at 6 by 6 inches. The bonus included with iBreathe, offered here for anyone to download.</p>
+        <a class="btn btn-primary" href="/pieces/pieces-of-sense-habit-tracker.pdf" download="pieces-of-sense-habit-tracker.pdf">Download the tracker (PDF)</a>
+      </div>
     </div>
   </section>
   <section class="archive-list prose" aria-labelledby="missing-label">

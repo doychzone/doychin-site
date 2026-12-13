@@ -69,6 +69,16 @@
       "permanent": true
     },
     {
+      "source": "/filming-consent",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/filming-consent.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/academy",
       "destination": "/longevity-compass-academy",
       "permanent": true
@@ -114,6 +124,23 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/pieces/pieces-of-sense-habit-tracker.pdf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"pieces-of-sense-habit-tracker.pdf\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
         }
       ]
     }
