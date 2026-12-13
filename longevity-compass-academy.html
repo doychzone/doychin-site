@@ -139,6 +139,9 @@
   .foot .tag{font-family:var(--serif);font-style:italic;color:var(--terra-soft)}
   .foot a{color:var(--ink-soft)}
   .foot .sp{margin-left:auto}
+  /* Shared site map in the footer (light theme, footer background is #EFE8DC) */
+  :root{--sm-bg:#EFE8DC;--sm-fg:#241C17;--sm-text:#5A4E44;--sm-muted:#5A4E44;--sm-card:#FBF8F2;--sm-card-hover:#ffffff;--sm-line:#8f8272;--sm-accent:#8B4A2B;--sm-accent-ink:#ffffff;--sm-accent-text:#8B4A2B;--sm-focus:#8B4A2B;--sm-radius:10px;--sm-name-font:var(--serif);--sm-heading-transform:none;--sm-heading-ls:0}
+  .site-map-slot{padding:40px 0 8px;border-top:1px solid var(--line)}
 
   @media (max-width:640px){
     .mbody{padding:2px 18px 16px 18px}
@@ -151,6 +154,7 @@
 </style>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site-nav.css">
+<link rel="stylesheet" href="/vendor/site-map/site-map.css">
 </head>
 <body>
 
@@ -401,6 +405,19 @@
 </section>
 
 <footer>
+  <div class="wide">
+<div class="site-map-slot">
+  <div data-site-map data-current="doychin">
+    <ul>
+      <li><a aria-current="page" href="https://www.doychin.com/">Doychin Karshovski (You Are Here)</a></li>
+      <li><a href="https://makingsensegold.com/">Making Sense</a></li>
+      <li><a href="https://theagegames.com/">The Age Games</a></li>
+      <li><a href="https://sensemost.com/">SenseMost</a></li>
+      <li><a href="https://www.moytu.com/">Moytu</a></li>
+    </ul>
+  </div>
+</div>
+  </div>
   <div class="wide foot">
     <span class="tag">Longevity Compass Academy</span>
     <a href="/making-sense-privacy.html">Privacy</a>
@@ -409,5 +426,7 @@
   </div>
 </footer>
 
+<script src="/vendor/site-map/sites.js"></script>
+<script src="/vendor/site-map/site-map.js"></script>
 </body>
 </html>

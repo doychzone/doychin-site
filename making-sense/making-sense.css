@@ -121,3 +121,9 @@ a.nav-btn:hover,.nav-links a.nav-btn:hover{background:var(--ember-deep,#8f4316);
 .nav-ms .ms-u{position:relative;display:inline-block;width:.9em;height:1em;align-self:center;margin-left:-.12em}
 .nav-ms .ms-u svg{position:absolute;width:9em;height:4em;left:50%;top:-1.7em;transform:translateX(-50%);overflow:visible}
 @media(max-width:940px){.nav-ms{margin:0 10px}}
+/* Mobile overflow fixes: long citation links wrap, wide buttons wrap inside the screen */
+.article a,.sources a{overflow-wrap:anywhere}
+@media(max-width:560px){.btn{white-space:normal;max-width:100%;text-align:center}}
+/* Shared site map footer (ink footer, same theme as the home page) */
+:root{--sm-bg:#141714;--sm-card:#1b1e1b;--sm-line:#666d66;--sm-accent:#b0551f;--sm-radius:0}
+.site-map-footer{background:var(--ink);margin-top:72px;padding:56px 0 48px}
