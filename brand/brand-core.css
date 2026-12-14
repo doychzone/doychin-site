@@ -1,0 +1,49 @@
+/* Making Sense family style system v1 (proposal, preview only).
+   One headline font (Fraunces), one body font (Instrument Sans), shared Bone and Ink,
+   one accent per brand, common type scale, pill buttons, dark nav and footer. */
+html[data-brand]{
+  --ms-ink:#141714; --ms-ink-2:#1D211D; --ms-bone:#EFEDE4; --ms-paper:#F7F5EE;
+  --ms-text:#2B2F2B; --ms-muted:#5C615B; --ms-line:#D9D5C8; --ms-line-dark:#2E332E;
+  --ms-on-dark:#C9C7BC; --ms-on-dark-muted:#9A9E96;
+  --ms-head:'Fraunces',Georgia,'Times New Roman',serif;
+  --ms-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ms-r-btn:999px; --ms-r-card:6px; --ms-pad:clamp(20px,5vw,48px); --ms-section:clamp(4.5rem,9vw,7.5rem);
+  --ms-fs-h1:clamp(2.75rem,7vw,5.75rem); --ms-fs-h2:clamp(2rem,4.4vw,3.5rem); --ms-fs-h3:clamp(1.25rem,2vw,1.6rem);
+  --ms-fs-body:1.0625rem; --ms-fs-lead:clamp(1.125rem,1.6vw,1.3rem); --ms-fs-eyebrow:.75rem; --ms-fs-btn:.8125rem;
+  /* shared site map in the footer */
+  --sm-bg:var(--ms-ink); --sm-accent:var(--ms-accent-soft); --sm-accent-text:var(--ms-accent-soft);
+  --sm-focus:var(--ms-accent-soft); --sm-radius:6px; --sm-name-font:var(--ms-head); --sm-heading-transform:none;
+}
+html[data-brand="ember"]{--ms-accent:#B0551F;--ms-accent-deep:#8E441A;--ms-accent-soft:#E39A68;--ms-on-accent:#fff}
+html[data-brand="pine"]{--ms-accent:#2B5E4C;--ms-accent-deep:#1F4739;--ms-accent-soft:#8CC4AA;--ms-on-accent:#fff}
+html[data-brand="sea"]{--ms-accent:#1D5F8A;--ms-accent-deep:#144767;--ms-accent-soft:#7DB8E0;--ms-on-accent:#fff}
+html[data-brand="brass"]{--ms-accent:#8F6A22;--ms-accent-deep:#725318;--ms-accent-soft:#D9B766;--ms-on-accent:#fff}
+
+/* type */
+html[data-brand] body{font-family:var(--ms-body);font-size:var(--ms-fs-body);line-height:1.6;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+html[data-brand] :is(h1,h2,h3,h4){font-family:var(--ms-head);font-weight:500;text-transform:none;font-optical-sizing:auto;text-wrap:balance}
+html[data-brand] h1{font-size:var(--ms-fs-h1);line-height:1.02;letter-spacing:-.03em}
+html[data-brand] h2{font-size:var(--ms-fs-h2);line-height:1.08;letter-spacing:-.025em}
+html[data-brand] h3{font-size:var(--ms-fs-h3);line-height:1.2;letter-spacing:-.015em}
+html[data-brand] :is(.mono,.eyebrow,.kicker,.label,.hero-eyebrow,.who){font-family:var(--ms-body);font-size:var(--ms-fs-eyebrow);font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+
+/* buttons */
+html[data-brand] :is(.btn,.button){font-family:var(--ms-body);font-size:var(--ms-fs-btn);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1;border-radius:var(--ms-r-btn);padding:1rem 1.7rem;min-height:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s,transform .2s}
+html[data-brand] :is(.btn-ember,.button.primary,.btn:not(.ghost):not(.btn-ghost):not(.btn-ghost-dark):not(.btn-on-ember)){background:var(--ms-accent);border:1px solid var(--ms-accent);color:var(--ms-on-accent)}
+html[data-brand] :is(.btn-ember,.button.primary,.btn:not(.ghost):not(.btn-ghost):not(.btn-ghost-dark):not(.btn-on-ember)):hover{background:var(--ms-accent-deep);border-color:var(--ms-accent-deep);color:var(--ms-on-accent)}
+html[data-brand] :is(.btn-ghost-dark,.btn.ghost,.button.ghost){background:transparent;border:1px solid rgba(239,237,228,.45);color:var(--ms-bone)}
+html[data-brand] :is(.btn-ghost-dark,.btn.ghost,.button.ghost):hover{border-color:var(--ms-bone);background:rgba(239,237,228,.08)}
+html[data-brand] .btn-ghost{background:transparent;border:1px solid var(--ms-ink);color:var(--ms-ink)}
+html[data-brand] .btn-ghost:hover{background:var(--ms-ink);color:var(--ms-bone)}
+html[data-brand] .on-light .btn.ghost{color:var(--ms-ink);border-color:rgba(20,23,20,.45)}
+html[data-brand] :focus-visible{outline:2px solid var(--ms-accent-soft);outline-offset:3px}
+
+/* nav: dark bar, wordmark left, pill call to action right */
+html[data-brand] :is(nav.dz-nav,.ag-nav,.site-header){background:rgba(20,23,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ms-line-dark);color:var(--ms-bone)}
+html[data-brand] :is(.dz-nav,.ag-nav,.site-header) .brand{font-family:var(--ms-head);font-weight:600;font-size:1.3rem;letter-spacing:-.01em;text-transform:none;color:var(--ms-bone)}
+html[data-brand] :is(.nav-links a,.nav a){font-family:var(--ms-body);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+
+/* footer: dark, shared map first, quiet legal line; column headings become small eyebrows */
+html[data-brand] :is(footer,.site-footer) :is(h2,h3,h4){font-family:var(--ms-body);font-size:var(--ms-fs-eyebrow);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ms-accent-soft);line-height:1.4;margin:0 0 .9em}
+html[data-brand] :is(footer.site-footer,footer.footer,body>footer){background:var(--ms-ink);color:var(--ms-on-dark-muted);font-family:var(--ms-body)}
+html[data-brand] :is(footer.site-footer,footer.footer,body>footer) a{color:var(--ms-on-dark)}

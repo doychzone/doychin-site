@@ -1,0 +1,21 @@
+/* doychin.com adapter (ember) */
+html[data-brand]{--display:var(--ms-head);--body:var(--ms-body);--mono:var(--ms-body);--ember:var(--ms-accent);--ember-deep:var(--ms-accent-deep);--paper:var(--ms-bone);--bone:var(--ms-bone);--ink:var(--ms-ink);--muted:var(--ms-muted);--line:var(--ms-line);--maxw:1160px}
+html[data-brand] .hero h1{font-weight:500;text-transform:none;font-size:var(--ms-fs-h1);line-height:1.0;letter-spacing:-.03em}
+html[data-brand] .hero h1 .l2{color:var(--ms-on-dark-muted)}
+html[data-brand] .hero h1 .l3{color:var(--ms-accent-soft);font-style:italic}
+html[data-brand] section h2,html[data-brand] h2{font-weight:500;text-transform:none;max-width:18ch}
+html[data-brand] .hero-side p,html[data-brand] .hero-strip div{font-family:var(--ms-body)}
+html[data-brand] .foot-grid .motto{font-family:var(--ms-head);text-transform:none;font-size:1.35rem;letter-spacing:-.01em}
+html[data-brand] .foot-links a{font-family:var(--ms-body);font-weight:600}
+html[data-brand] footer{background:var(--ms-ink);color:var(--ms-on-dark-muted)}
+html[data-brand]{--sm-card:#1b1e1b;--sm-line:#4a504a}
+html[data-brand] section{padding-top:var(--ms-section);padding-bottom:var(--ms-section)}
+
+html[data-brand] nav.dz-nav a.brand{background:transparent;color:var(--ms-bone);padding:0;font-family:var(--ms-head);font-size:1.3rem;letter-spacing:-.01em;text-transform:none;font-weight:600}
+html[data-brand] nav.dz-nav a.nav-ms{font-family:var(--ms-body);font-weight:600;color:var(--ms-on-dark);font-size:.78rem;margin-left:1.2rem}
+html[data-brand] nav.dz-nav .nav-links{gap:.35rem}
+html[data-brand] nav.dz-nav .nav-links a{border:0;border-radius:var(--ms-r-btn);background:transparent;color:var(--ms-on-dark);font-family:var(--ms-body);font-size:.78rem;font-weight:600;letter-spacing:.1em;padding:.6rem .8rem}
+html[data-brand] nav.dz-nav .nav-links a:hover,html[data-brand] nav.dz-nav .nav-links a[aria-current="page"]{background:transparent;color:var(--ms-bone)}
+html[data-brand] nav.dz-nav .nav-links a.nav-ps{background:var(--ms-accent);color:var(--ms-on-accent)!important;padding:.7rem 1.2rem;margin-left:.4rem}
+html[data-brand] nav.dz-nav .nav-links a.nav-ps:hover{background:var(--ms-accent-deep)}
+html[data-brand] :is(.hero,.manifesto,.rates,footer){--ember:var(--ms-accent-soft)}
