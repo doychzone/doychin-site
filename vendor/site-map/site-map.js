@@ -45,7 +45,7 @@
     h += '<span class="sm-name">' + nameHtml(s) + "</span>";
     h += '<span class="sm-host">' + esc(s.host) + "</span>";
     h += '<span class="sm-purpose">' + esc(s.purpose) + "</span>";
-    if (s.motto) h += '<span class="sm-motto">' + esc(s.motto) + "</span>";
+    if (isCurrent && s.motto) h += '<span class="sm-motto">' + esc(s.motto) + "</span>";
     if (s.items && s.items.length) {
       h += '<span class="sm-items" role="list">';
       for (var i = 0; i < s.items.length; i++) {

@@ -294,6 +294,10 @@ a.nav-btn:hover,.nav-links a.nav-btn:hover{background:var(--ember-deep,#8f4316);
 .testimonial-share,.ecosystem-bridge-copy .testimonial-share{margin:16px 0 0 22px}
 </style>
 <style>@media(max-width:560px){.nav-links a.nav-book .nb-x{display:none}.nav-ms{margin:0 6px}}</style>
+<style>/* Narrow phones (320 px): let grid columns shrink and keep the hero headline inside the screen */
+.hero-grid>*,.ecosystem-bridge-grid>*{min-width:0}
+.hero-side p,.ecosystem-bridge-copy p{overflow-wrap:anywhere}
+@media(max-width:380px){.hero h1{font-size:clamp(44px,14vw,58px)}.btn{padding:14px 18px;letter-spacing:.08em}.ecosystem-bridge h2{font-size:clamp(38px,12vw,44px)}}</style>
 <link rel="stylesheet" href="/assets/site-nav.css">
 <link rel="stylesheet" href="/vendor/site-map/site-map.css">
 </head>
