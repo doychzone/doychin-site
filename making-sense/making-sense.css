@@ -127,3 +127,16 @@ a.nav-btn:hover,.nav-links a.nav-btn:hover{background:var(--ember-deep,#8f4316);
 /* Shared site map footer (ink footer, same theme as the home page) */
 :root{--sm-bg:#141714;--sm-card:#1b1e1b;--sm-line:#666d66;--sm-accent:#b0551f;--sm-radius:0}
 .site-map-footer{background:var(--ink);margin-top:72px;padding:56px 0 48px}
+/* DES-32: thumbnails of each issue's own image in Previous articles */
+.archive-list[aria-labelledby="archive-label"] .issue-card{padding:0}
+.archive-list[aria-labelledby="archive-label"] .issue-thumb{display:block;width:100%;aspect-ratio:3/2;overflow:hidden;background:var(--bone);border-bottom:1px solid var(--line)}
+.archive-list[aria-labelledby="archive-label"] .issue-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.archive-list[aria-labelledby="archive-label"] .issue-card:hover .issue-thumb img{transform:scale(1.025)}
+.archive-list[aria-labelledby="archive-label"] .issue-card>.issue-num,
+.archive-list[aria-labelledby="archive-label"] .issue-card>h2,
+.archive-list[aria-labelledby="archive-label"] .issue-card>p,
+.archive-list[aria-labelledby="archive-label"] .issue-card>.read{margin-left:26px;margin-right:26px}
+.archive-list[aria-labelledby="archive-label"] .issue-card>.issue-num{margin-top:22px}
+.archive-list[aria-labelledby="archive-label"] .issue-card>.read{padding-bottom:26px}
+@media(max-width:700px){.archive-list[aria-labelledby="archive-label"] .issue-card>.issue-num,.archive-list[aria-labelledby="archive-label"] .issue-card>h2,.archive-list[aria-labelledby="archive-label"] .issue-card>p,.archive-list[aria-labelledby="archive-label"] .issue-card>.read{margin-left:20px;margin-right:20px}}
+@media(prefers-reduced-motion:reduce){.archive-list[aria-labelledby="archive-label"] .issue-thumb img{transition:none}.archive-list[aria-labelledby="archive-label"] .issue-card:hover .issue-thumb img{transform:none}}
