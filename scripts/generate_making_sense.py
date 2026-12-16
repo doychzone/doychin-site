@@ -162,7 +162,39 @@ def archive_card_from_featured(featured: str) -> str:
     read_time = extract(r'<div class="meta"><span>(.*?)</span>')
     if not all((href, kicker, title, dek, read_time)):
         fail("Could not read the current featured issue from making-sense/index.html")
-    return f'      <a class="issue-card" href="{href}"><div class="issue-num">{kicker}</div><h2>{title}</h2><p>{dek}</p><div class="read">{read_time}</div></a>'
+    thumb = archive_thumb(href)
+    return f'      <a class="issue-card" href="{href}">{thumb}<div class="issue-num">{kicker}</div><h2>{title}</h2><p>{dek}</p><div class="read">{read_time}</div></a>'
+
+
+THUMB_SIZES = "(max-width:700px) calc(100vw - 38px), (max-width:940px) calc(50vw - 29px), 385px"
+
+
+def archive_thumb(href: str) -> str:
+    """Thumbnail for a Previous articles card, if assets/making-sense-past-issues/<slug>-800.jpg exists.
+
+    Thumbnails are 3:2 crops of the image the issue itself used (its hero, or the
+    image in the sent Kit email when the article page has no photo).
+    """
+    slug = href.rstrip("/").rsplit("/", 1)[-1]
+    repo = Path(__file__).resolve().parent.parent
+    folder = repo / "assets" / "making-sense-past-issues"
+    if not (folder / f"{slug}-800.jpg").exists():
+        return ""
+    base = f"/assets/making-sense-past-issues/{slug}"
+    alt = ""
+    issue = repo / "making-sense" / slug / "index.html"
+    if issue.exists():
+        page = issue.read_text(encoding="utf-8")
+        m = re.search(r'<img[^>]*\salt="([^"]+)"', page) or re.search(r'og:image:alt"\s+content="([^"]+)"', page)
+        if m:
+            alt = m.group(1)
+    webp = f"{base}-480.webp 480w, {base}-800.webp 800w" if (folder / f"{slug}-800.webp").exists() else ""
+    source = f'<source type="image/webp" srcset="{webp}" sizes="{THUMB_SIZES}">' if webp else ""
+    return (
+        f'<picture class="issue-thumb">{source}<img src="{base}-800.jpg" '
+        f'srcset="{base}-480.jpg 480w, {base}-800.jpg 800w" sizes="{THUMB_SIZES}" '
+        f'alt="{alt}" width="800" height="533" loading="lazy" decoding="async"></picture>'
+    )
 
 
 def update_hub(hub_path: Path, spec: dict) -> None:
