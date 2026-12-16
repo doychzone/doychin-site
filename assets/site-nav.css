@@ -24,3 +24,20 @@ nav.dz-nav .nav-links a.nav-ps[aria-current="page"]{background:var(--ember-deep)
   nav.dz-nav .nav-links a{font-size:10.5px;letter-spacing:.08em;padding:8px 10px}
 }
 nav.dz-nav .nav-links a .nb-x{display:inline!important;margin-left:.55em}
+
+/* DES-31: "Weekly newsletter" descriptor under MAKING SENSE in the doychin.com header (preview, not approved for production) */
+nav.dz-nav a.nav-ms{flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding-top:12px}
+nav.dz-nav .ms-word{display:inline-flex;align-items:center;white-space:nowrap}
+nav.dz-nav .ms-desc{display:block;margin-top:18px;font-size:9.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#9C9A90;line-height:1;white-space:nowrap}
+nav.dz-nav a.nav-ms:hover .ms-desc{color:var(--bone)}
+@media(min-width:841px){
+  nav.dz-nav .nav-inner{padding-top:11px;padding-bottom:10px}
+  nav.dz-nav .brand,nav.dz-nav .nav-links{align-self:flex-start}
+  nav.dz-nav .brand{margin-top:3px}
+  nav.dz-nav .nav-links{margin-top:3px}
+}
+@media(max-width:840px){
+  nav.dz-nav .nav-inner{padding-top:12px}
+  nav.dz-nav .brand{margin-top:4px}
+  nav.dz-nav .ms-desc{margin-top:16px;font-size:9px;letter-spacing:.14em}
+}
