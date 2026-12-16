@@ -170,17 +170,17 @@ THUMB_SIZES = "(max-width:700px) calc(100vw - 38px), (max-width:940px) calc(50vw
 
 
 def archive_thumb(href: str) -> str:
-    """Thumbnail for a Previous articles card, if making-sense/past-issues/<slug>-800.jpg exists.
+    """Thumbnail for a Previous articles card, if assets/making-sense-past-issues/<slug>-800.jpg exists.
 
     Thumbnails are 3:2 crops of the image the issue itself used (its hero, or the
     image in the sent Kit email when the article page has no photo).
     """
     slug = href.rstrip("/").rsplit("/", 1)[-1]
     repo = Path(__file__).resolve().parent.parent
-    folder = repo / "making-sense" / "past-issues"
+    folder = repo / "assets" / "making-sense-past-issues"
     if not (folder / f"{slug}-800.jpg").exists():
         return ""
-    base = f"/making-sense/past-issues/{slug}"
+    base = f"/assets/making-sense-past-issues/{slug}"
     alt = ""
     issue = repo / "making-sense" / slug / "index.html"
     if issue.exists():
